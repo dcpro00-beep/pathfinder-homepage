@@ -1130,6 +1130,7 @@
       }
     }
   </style>
+  <style>html:not([lang="ko"]) .ko-only{display:none !important}</style>
 </head>
 <body>
 
@@ -1142,6 +1143,7 @@
     <li><a href="index.html#about" data-ko="회사소개" data-en="About">About</a></li>
     <li><a href="index.html#services" data-ko="사업영역" data-en="Our Business">Our Business</a></li>
     <li><a href="products.html" data-ko="제품" data-en="Products">Products</a></li>
+    <li class="ko-only"><a href="ai-export-sprint.html" data-ko="교육" data-en="Training">교육</a></li>
     <li><a href="contact.html" class="nav-cta" data-ko="문의 하기" data-en="Contact">Contact</a></li>
     <li>
       <div class="lang-toggle">
@@ -1160,6 +1162,7 @@
   <a href="index.html#about" data-ko="회사소개" data-en="About" onclick="closeMenu()">About</a>
   <a href="index.html#services" data-ko="사업영역" data-en="Our Business" onclick="closeMenu()">Our Business</a>
   <a href="products.html" data-ko="제품" data-en="Products" onclick="closeMenu()">Products</a>
+  <a href="ai-export-sprint.html" class="ko-only" data-ko="교육" data-en="Training" onclick="closeMenu()">교육</a>
   <div class="mobile-lang-row">
     <span class="mobile-lang-label" data-ko="언어 설정" data-en="Language">Language</span>
     <div class="lang-toggle">
@@ -4073,7 +4076,7 @@
     const tbody = document.getElementById('detail-spec-body');
     if (!wrap || !tbody) return;
     const rows = mergeSpecRows(data);
-    const lang = sessionStorage.getItem('pathfinder_lang') || 'en';
+    const lang = sessionStorage.getItem('pathfinder_lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
     tbody.innerHTML = '';
     const visibleRows = rows.filter(function(row) {
       const vKo = row.valueKo != null ? String(row.valueKo) : '';
@@ -4133,7 +4136,7 @@
     // Populate product data if available
     const data = productData[cat] && productData[cat][productId];
     if (data) {
-      const lang = sessionStorage.getItem('pathfinder_lang') || 'en';
+      const lang = sessionStorage.getItem('pathfinder_lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
 
       // Product name
       const nameEl = document.getElementById('detail-name');
@@ -4325,7 +4328,7 @@
     }
   });
 
-  const savedLang = sessionStorage.getItem('pathfinder_lang') || 'en';
+  const savedLang = sessionStorage.getItem('pathfinder_lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
   /* 언어 적용 후 목록/전체보기 초기화: setLang이 innerHTML을 갱신한 뒤에 카드를 복제해야 구조가 깨지지 않음 */
   setLang(savedLang);
 
