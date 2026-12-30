@@ -2298,7 +2298,7 @@
             </div>
           </div>
           <div class="detail-btns">
-            <a id="detail-catalog-link" href="files/pathfinder-product-catalog.pdf" class="detail-btn-primary" download="pathfinder-product-catalog.pdf"
+            <a id="detail-catalog-link" class="detail-btn-primary" hidden
                data-ko="카탈로그 다운로드"
                data-en="Download Catalog">
               Download Catalog
@@ -2628,7 +2628,7 @@
   const DETAIL_IMG_PLACEHOLDER = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect fill="#F3F4F6" width="512" height="512"/><text x="256" y="272" text-anchor="middle" fill="#9CA3AF" font-size="15" font-family="system-ui,sans-serif">Image coming soon</text></svg>');
 
   /** 카탈로그 PDF: project/files/ 아래에 동일 파일명으로 두면 다운로드됨. 제품별로 다르면 productData 항목에 catalogUrl 지정 */
-  const DEFAULT_PRODUCT_CATALOG_PATH = 'files/pathfinder-product-catalog.pdf';
+  const DEFAULT_PRODUCT_CATALOG_PATH = '';
 
   function productDetailStub(nameKo, nameEn) {
     const img = DETAIL_IMG_PLACEHOLDER;
@@ -2654,6 +2654,13 @@
         btnRow.classList.toggle('detail-btns--catalog-hidden', !!catalogHidden);
       }
     };
+    if (!DEFAULT_PRODUCT_CATALOG_PATH && (!data || !Object.prototype.hasOwnProperty.call(data, 'catalogUrl'))) {
+      catalogLink.hidden = true;
+      catalogLink.removeAttribute('href');
+      catalogLink.removeAttribute('download');
+      setSingleInquireLayout(true);
+      return;
+    }
     if (!data) {
       catalogLink.hidden = false;
       catalogLink.href = DEFAULT_PRODUCT_CATALOG_PATH;

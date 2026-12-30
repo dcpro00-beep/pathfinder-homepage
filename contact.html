@@ -994,6 +994,7 @@
           <option value="product-purchase" data-ko="▸ 제품 구매 문의" data-en="▸ Product Purchase Inquiry">▸ 제품 구매 문의</option>
           <option value="custom-sourcing" data-ko="▸ 맞춤 소싱 문의" data-en="▸ Custom Sourcing Request">▸ 맞춤 소싱 문의</option>
           <option value="oem-odm-obm" data-ko="▸ OEM / ODM / OBM 문의" data-en="▸ OEM / ODM / OBM Inquiry">▸ OEM / ODM / OBM 문의</option>
+          <option value="education" data-ko="▸ 교육 문의" data-en="▸ Training Inquiry (Korea)">▸ 교육 문의</option>
           <option value="other" data-ko="▸ 기타 문의" data-en="▸ Other">▸ 기타 문의</option>
         </select>
         <div class="mobile-service-select" id="mobileServiceSelect" hidden>
@@ -1264,6 +1265,7 @@
     if (!select || !wrap || !trigger || !panel) return;
     const mq = window.matchMedia('(max-width: 768px)');
     let enabled = false;
+    if (/[?&]type=education(&|$)/.test(location.search)) select.value = 'education';
 
     function closePanel() {
       panel.classList.remove('open');
