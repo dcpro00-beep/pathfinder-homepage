@@ -891,8 +891,8 @@
 <div class="contact-page">
 <section id="contact">
   <div class="section-header">
-    <h2 data-ko="찾으시는 한국 제품이 있으신가요?" data-en="Looking for <span class='mobile-break-contact'><br></span>the Right Korean Product?">Looking for <span class="mobile-break-contact"><br></span>the Right Korean Product?</h2>
-    <p data-ko="제품 소싱, 샘플 요청, 가격 문의 등 무엇이든 문의해 주세요." data-en="From sourcing to samples and pricing - We're here to help.">From sourcing to samples and pricing - We're here to help.</p>
+    <h2 id="contact-title" data-ko="찾으시는 한국 제품이 있으신가요?" data-en="Looking for <span class='mobile-break-contact'><br></span>the Right Korean Product?">Looking for <span class="mobile-break-contact"><br></span>the Right Korean Product?</h2>
+    <p id="contact-sub" data-ko="제품 소싱, 샘플 요청, 가격 문의 등 무엇이든 문의해 주세요." data-en="From sourcing to samples and pricing - We're here to help.">From sourcing to samples and pricing - We're here to help.</p>
   </div>
   <div class="contact-wrapper">
     <div class="contact-info">
@@ -1329,7 +1329,23 @@
       syncTrigger();
     };
   })();
-  const savedLang = sessionStorage.getItem('pathfinder_lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en');
+  const isEducationInquiry = /[?&]type=education(&|$)/.test(location.search);
+  if (isEducationInquiry) {
+    const t = document.getElementById('contact-title');
+    const d = document.getElementById('contact-sub');
+    const m = document.querySelector('textarea[name="message"]');
+    if (t) { t.setAttribute('data-ko', '교육 문의'); t.setAttribute('data-en', 'Training Inquiry'); }
+    if (d) {
+      d.setAttribute('data-ko', '기관·단체 교육, 사내 교육, 수업 형식과 일정 등 무엇이든 문의해 주세요.');
+      d.setAttribute('data-en', 'Ask us about group training, formats and schedules. Training is offered in Korean.');
+    }
+    if (m) {
+      m.setAttribute('data-ko-ph', '교육 대상, 인원, 원하시는 시기를 적어 주시면 맞춰서 답변드립니다.');
+      m.setAttribute('data-en-ph', 'Tell us who the training is for, how many people, and when.');
+    }
+    document.title = '교육 문의 - PATHFINDER Inc.';
+  }
+  const savedLang = isEducationInquiry ? 'ko' : (sessionStorage.getItem('pathfinder_lang') || (/^ko/i.test(navigator.language || '') ? 'ko' : 'en'));
   setLang(savedLang);
 </script>
 </body>
